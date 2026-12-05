@@ -1,0 +1,188 @@
+{
+  "selection_popup_download_selected": {
+    "message": "تحميل المحدد"
+  },
+  "popup_alert_no_link_detected": {
+    "message": "لم يتم العثور على روابط"
+  },
+  "popup_alert_nothing_selected": {
+    "message": "من فضلك حدد شيئًا أولًا"
+  },
+  "context_menu_download_with_emoo": {
+    "message": "تحميل باستخدام Emoo DM"
+  },
+  "context_menu_download_selected_links_with_emoo": {
+    "message": "تحميل الروابط المحددة باستخدام Emoo DM"
+  },
+  "browser_action_popup_title": {
+    "message": "الإعدادات السريعة لـ Emoo DM"
+  },
+  "option_ui_title": {
+    "message": "إضافة Emoo Download Manager"
+  },
+  "connection_connected": {
+    "message": "متصل"
+  },
+  "connection_not_connected": {
+    "message": "غير متصل"
+  },
+  "connection_checking": {
+    "message": "جارٍ الفحص"
+  },
+  "config_auto_capture_links": {
+    "message": "التقاط الروابط تلقائيًا"
+  },
+  "config_auto_capture_links_description": {
+    "message": "عند الضغط على رابط في المتصفح سيتم التقاطه تلقائيًا ليتم تحميله بواسطة التطبيق"
+  },
+  "reset_to_default": {
+    "message": "استعادة الافتراضي"
+  },
+  "config_auto_capture_links_file_extensions_description": {
+    "message": "أدخل كل امتداد ملف تريد التقاطه ثم اضغط Enter"
+  },
+  "config_blacklisted_urls_description": {
+    "message": "أدخل الروابط التي لا تريد التقاطها (رابط في كل سطر، ويمكن استخدام العلامة * للتعميم)"
+  },
+  "config_silent_add_download": {
+    "message": "إضافة التحميلات بصمت"
+  },
+  "config_silent_add_download_description": {
+    "message": "إضافة التحميلات الملتقطة إلى قائمة التحميل تلقائيًا بدون إظهار نافذة \"إضافة تحميل\""
+  },
+  "config_silent_start_download": {
+    "message": "بدء التحميل بصمت"
+  },
+  "config_silent_start_download_description": {
+    "message": "بدء التحميلات الملتقطة تلقائيًا بدون إظهار نافذة \"إضافة تحميل\""
+  },
+  "config_show_popups": {
+    "message": "إظهار النوافذ المنبثقة"
+  },
+  "config_show_popups_description": {
+    "message": "إظهار نافذة منبثقة عند تحديد نص يحتوي على روابط"
+  },
+  "config_context_menu": {
+    "message": "الإضافة إلى قائمة الزر الأيمن"
+  },
+  "config_context_menu_description": {
+    "message": "إضافة خيار 'التحميل باستخدام Emoo DM' إلى قائمة الزر الأيمن"
+  },
+  "config_native_messaging_host": {
+    "message": "Native Messaging"
+  },
+  "config_native_messaging_host_description": {
+    "message": "عندما تلتقط الإضافة تحميلًا جديدًا ستقوم بتشغيل التطبيق تلقائيًا حتى لو لم يكن يعمل"
+  },
+  "config_native_messaging_host_reachable": {
+    "message": "يمكن الوصول إلى المضيف"
+  },
+  "config_native_messaging_host_not_reachable": {
+    "message": "لا يمكن الوصول إلى المضيف"
+  },
+  "config_port": {
+    "message": "المنفذ"
+  },
+  "config_port_description": {
+    "message": "تأكد من أن هذا المنفذ يطابق القيمة في التطبيق، وإلا فلن تعمل الإضافة بشكل صحيح"
+  },
+  "config_api_key": {
+    "message": "مفتاح API"
+  },
+  "config_api_key_description": {
+    "message": "إذا فعّلت التحقق بمفتاح API في إعدادات التطبيق، فالصق المفتاح الذي تم إنشاؤه هنا."
+  },
+  "config_port_connection_success": {
+    "message": "تم بنجاح\nالمنفذ ($port$) متصل",
+    "placeholders": {
+      "port": {
+        "content": "$1",
+        "example": "15151"
+      }
+    }
+  },
+  "config_port_connection_fail": {
+    "message": "فشل\nالمنفذ ($port$) غير متصل",
+    "placeholders": {
+      "port": {
+        "content": "$1",
+        "example": "15151"
+      }
+    }
+  },
+  "config_send_cookies": {
+    "message": "إرسال الكوكيز"
+  },
+  "config_send_cookies_descrption": {
+    "message": "ملاحظة: لا تفعّل هذا الخيار إذا كنت في بيئة غير موثوقة"
+  },
+  "browser_action_more_settings": {
+    "message": "المزيد من الإعدادات"
+  },
+  "connection_error_api_error": {
+    "message": "هناك مشكلة في واجهة التطبيق، تأكد من تحديث التطبيق والإضافة إلى آخر إصدار"
+  },
+  "connection_error_network_error": {
+    "message": "تعذر الاتصال بالتطبيق، تأكد من أنه مثبّت ويعمل، وأن ميزة التكامل مع المتصفح مفعّلة في إعدادات التطبيق"
+  },
+  "settings": {
+    "message": "الإعدادات"
+  },
+  "test": {
+    "message": "اختبار"
+  },
+  "note_about_app_must_be_installed_first": {
+    "message": "لكي تعمل هذه الإضافة بشكل صحيح، تأكد من تثبيت Emoo Download Manager أولًا، وإن لم يكن مثبّتًا..."
+  },
+  "emoo_notification_title": {
+    "message": "Emoo Download Manager"
+  },
+  "emoo_notification_download_captured_silently": {
+    "message": "تم التقاط التحميل بصمت"
+  },
+  "download_media_title": {
+    "message": "تحميل باستخدام Emoo DM"
+  },
+  "config_capture_file_size_limit_kb": {
+    "message": "الحد الأدنى لحجم الملف الملتقط (KB)"
+  },
+  "config_capture_file_size_limit_kb_description": {
+    "message": "التقاط الملفات التي حجمها أكبر من أو يساوي هذه القيمة بالكيلوبايت فقط. اجعلها 0 لالتقاط كل الأحجام."
+  },
+  "config_bypass_shortcut": {
+    "message": "اختصار التجاوز"
+  },
+  "config_press_a_key": {
+    "message": "اضغط على مفتاح أو مجموعة مفاتيح..."
+  },
+  "config_bypass_shortcut_control_mac_warning": {
+    "message": "على macOS يكون Control + نقرة بمثابة النقر الثانوي فلا تصل النقرة إلى الصفحة. اختر مفتاحًا آخر."
+  },
+  "config_bypass_shortcut_description": {
+    "message": "عند تفعيل التقاط روابط التحميل تلقائيًا، فإن الضغط على الاختصار مع النقر على الرابط يستخدم طريقة التحميل الداخلية للمتصفح."
+  },
+  "context_menu_download_video": {
+    "message": "تحميل الفيديو باستخدام Emoo"
+  },
+  "browser_action_download_video": {
+    "message": "تحميل الفيديو من هذه الصفحة"
+  },
+  "browser_action_video_sending": {
+    "message": "جارٍ الإرسال..."
+  },
+  "browser_action_video_sent": {
+    "message": "تم الإرسال إلى Emoo"
+  },
+  "browser_action_video_failed": {
+    "message": "فشل"
+  },
+  "video_overlay_download": {
+    "message": "تحميل الفيديو"
+  },
+  "config_video_overlay": {
+    "message": "إظهار زر تحميل فوق الفيديوهات"
+  },
+  "config_video_cookies": {
+    "message": "إرسال بيانات تسجيل دخولي (الكوكيز) مع طلبات الفيديو"
+  }
+}
