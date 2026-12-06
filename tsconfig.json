@@ -6,6 +6,7 @@
     },
     "target": "ESNext",
     "useDefineForClassFields": true,
+    "experimentalDecorators": true,
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "allowJs": false,
     "skipLibCheck": true,
