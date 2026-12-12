@@ -1,5 +1,5 @@
 export default {
-    packageName: "com.emoo.downloadmanager",
+    packageName: "com.emoodownloadmanager.emoo",
     defaultPort: 15151,
     authHeaderName: "X-Api-Key"
 }
