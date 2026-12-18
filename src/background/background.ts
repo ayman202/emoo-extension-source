@@ -18,7 +18,15 @@ function receiveMessageFromContentScripts() {
         return await addDownload(msg.data)
     })
     onMessage(DefinedCommands.ADD_VIDEO, async (msg) => {
-        return await addVideo(msg.data)
+        // asked by the button of the toolbar popup: the streams of the tab that is open are the ones to use
+        let tabId: number | undefined
+        try {
+            const [active] = await browser.tabs.query({active: true, currentWindow: true})
+            tabId = active?.id
+        } catch (e) {
+            console.log("Emoo: could not find the open tab", e)
+        }
+        return await addVideo(msg.data, {tabId: tabId})
     })
     onMessage(DefinedCommands.TEST_HTTP_PORT, async (msg) => {
         return await backend.httpPing(msg.data)

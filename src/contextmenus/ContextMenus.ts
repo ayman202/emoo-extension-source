@@ -52,7 +52,11 @@ function createOnCLickHandlers() {
                     console.log("there is no valid page to download a video from")
                     return
                 }
-                await addVideo(videoPageUrl)
+                // the streams of this tab only help when the page itself is asked for, not another page that is linked
+                await addVideo(
+                    videoPageUrl,
+                    args.linkUrl ? {} : {tabId: clickedTab?.id, frameId: args.frameId, frameUrl: args.frameUrl},
+                )
                 break
             case optionIds.downloadWithEmoo:
                 const link = args.linkUrl || args.srcUrl

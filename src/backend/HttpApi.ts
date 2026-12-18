@@ -19,6 +19,12 @@ export function createHttpApiClient(
 
 const VIDEO_REQUEST_TIMEOUT_MS = 10_000
 
+/** What a site may need to give a stream to this computer: the page that plays it, and the browser that plays it. */
+export type VideoRequestExtras = {
+    referer?: string
+    userAgent?: string
+}
+
 export class HttpApi implements IAppApi {
     constructor(private apiUrl: string) {
     }
@@ -68,12 +74,16 @@ export class HttpApi implements IAppApi {
      * Asks the app to find the video of a web page (using yt-dlp) and download it.
      * This is only available over http, the app answers immediately.
      */
-    async addVideo(url: string, cookies: VideoCookie[] = []) {
+    async addVideo(url: string, cookies: VideoCookie[] = [], extras: VideoRequestExtras = {}) {
         // The app can take longer than half a second to answer (for example the first time after it started),
         // and it keeps working on the request even after the extension stopped waiting.
         const startedAt = Date.now()
         try {
-            await this.request("video", {url: url, cookies: cookies}, VIDEO_REQUEST_TIMEOUT_MS)
+            await this.request(
+                "video",
+                {url: url, cookies: cookies, referer: extras.referer, userAgent: extras.userAgent},
+                VIDEO_REQUEST_TIMEOUT_MS,
+            )
         } finally {
             console.log(`[Emoo] the app answered the video request in ${Date.now() - startedAt} ms`)
         }

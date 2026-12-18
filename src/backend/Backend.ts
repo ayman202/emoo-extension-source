@@ -1,5 +1,5 @@
 import type {VideoCookie} from "~/background/VideoCookies";
-import {createHttpApiClient, HttpApi} from "~/backend/HttpApi";
+import {createHttpApiClient, HttpApi, VideoRequestExtras} from "~/backend/HttpApi";
 import {run} from "~/utils/ScopeFunctions";
 import * as Configs from "~/configs/Config"
 import {DownloadRequestItem} from "~/interfaces/DownloadRequestItem";
@@ -99,8 +99,8 @@ export async function addDownload(
     })
 }
 
-export async function addVideo(url: string, cookies: VideoCookie[] = []) {
-    return await getHttpApi().addVideo(url, cookies)
+export async function addVideo(url: string, cookies: VideoCookie[] = [], extras: VideoRequestExtras = {}) {
+    return await getHttpApi().addVideo(url, cookies, extras)
 }
 
 export async function isAppReachable() {

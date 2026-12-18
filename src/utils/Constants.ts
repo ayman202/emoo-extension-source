@@ -3,4 +3,3 @@ export default {
     defaultPort: 15151,
     authHeaderName: "X-Api-Key"
 }
-

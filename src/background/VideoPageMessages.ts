@@ -2,6 +2,10 @@ import browser, {type Runtime} from "webextension-polyfill";
 import * as Configs from "~/configs/Config";
 import {addVideo} from "~/background/actions";
 import {VIDEO_FROM_PAGE_MESSAGE} from "~/message/VideoMessage";
+import {startMediaSniffer} from "~/background/MediaSniffer";
+
+// Also registered when the script starts: it must already be listening when a page begins to load its stream.
+startMediaSniffer()
 
 // This is registered when the service worker script starts (not later), so a message that wakes the service worker is not lost.
 browser.runtime.onMessage.addListener((message: any, sender: Runtime.MessageSender) => {
@@ -36,7 +40,12 @@ async function handleVideoFromPage(message: any, sender: Runtime.MessageSender):
         if (tabUrl && /^https?:\/\//i.test(tabUrl)) {
             pageUrl = tabUrl
         }
-        return await addVideo(pageUrl)
+        return await addVideo(pageUrl, {
+            tabId: sender.tab?.id,
+            frameId: sender.frameId,
+            // the address of the frame that holds the player (it can be an iframe of another site)
+            frameUrl: sender.url && /^https?:\/\//i.test(sender.url) ? sender.url : undefined,
+        })
     } catch (e) {
         console.error("Emoo: could not send the video page to the app", e)
         return false

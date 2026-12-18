@@ -6,7 +6,9 @@ import browser from "webextension-polyfill";
 import {defaultDownloadRequestOptions, DownloadRequestOptions} from "~/interfaces/DownloadRequestOptions";
 import {getLatestConfig} from "~/configs/Config";
 import {run} from "~/utils/ScopeFunctions";
-import {getCookiesForVideoPage} from "~/background/VideoCookies";
+import {getCookiesForVideoPage, type VideoCookie} from "~/background/VideoCookies";
+import {pickBestMedia} from "~/background/MediaSniffer";
+import type {VideoRequestExtras} from "~/backend/HttpApi";
 
 export async function addDownload(
     data: DownloadRequestItem[],
@@ -37,11 +39,41 @@ export async function addDownload(
     return response
 }
 
-export async function addVideo(url: string): Promise<boolean> {
+/** Where the video was asked for. It lets the extension find the stream that this exact player loaded. */
+export type VideoSource = {
+    tabId?: number
+    frameId?: number
+    /** The address of the frame (iframe) that holds the player. */
+    frameUrl?: string
+}
+
+function mergeCookies(lists: VideoCookie[][]): VideoCookie[] {
+    const found = new Map<string, VideoCookie>()
+    for (const list of lists) {
+        for (const cookie of list) {
+            found.set(`${cookie.domain}|${cookie.path}|${cookie.name}`, cookie)
+        }
+    }
+    return [...found.values()]
+}
+
+export async function addVideo(pageUrl: string, source: VideoSource = {}): Promise<boolean> {
+    // The stream that the player of this tab really loads is better than the page: a tool that reads the page
+    // finds only the first video in it (often an advertisement or a trailer).
+    const media = pickBestMedia(source.tabId, source.frameId)
+    const url = media ? media.url : pageUrl
+    const referer = media ? (source.frameUrl || media.documentUrl || pageUrl) : undefined
     // the cookies are only sent to the app on this computer, and only when the user allows it
-    const cookies = getLatestConfig().videoCookiesEnabled ? await getCookiesForVideoPage(url) : []
+    let cookies: VideoCookie[] = []
+    if (getLatestConfig().videoCookiesEnabled) {
+        cookies = mergeCookies([
+            await getCookiesForVideoPage(pageUrl),
+            ...(media ? [await getCookiesForVideoPage(media.url)] : []),
+        ])
+    }
+    const extras: VideoRequestExtras = media ? {referer: referer, userAgent: navigator.userAgent} : {}
     const response = await usingBackend(async () => {
-        return await backend.addVideo(url, cookies)
+        return await backend.addVideo(url, cookies, extras)
     })
     return !!response
 }
