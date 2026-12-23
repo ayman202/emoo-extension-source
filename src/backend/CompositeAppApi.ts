@@ -1,3 +1,5 @@
+import type {VideoCookie} from "~/background/VideoCookies";
+import type {VideoRequestExtras} from "~/backend/HttpApi";
 import {IAppApi} from "~/backend/IAppApi";
 import {AddDownloadRequest} from "~/interfaces/AddDownloadRequest";
 import _ from "lodash";
@@ -20,7 +22,6 @@ export class CompositeAppApi implements IAppApi {
         block: (api: IAppApi) => Promise<R>
     ): Promise<R> {
         let error: unknown = null
-
         for (const api of this.allApis) {
             try {
                 return await block(api)
@@ -30,12 +31,15 @@ export class CompositeAppApi implements IAppApi {
                 }
             }
         }
-
         throw error
     }
 
     addDownload(request: AddDownloadRequest): Promise<boolean> {
         return this.action(api => api.addDownload(request))
+    }
+
+    addVideo(url: string, cookies: VideoCookie[] = [], extras: VideoRequestExtras = {}): Promise<boolean> {
+        return this.action(api => api.addVideo(url, cookies, extras))
     }
 
     ping(): Promise<boolean> {
