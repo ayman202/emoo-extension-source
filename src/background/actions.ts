@@ -60,7 +60,7 @@ function mergeCookies(lists: VideoCookie[][]): VideoCookie[] {
 export async function addVideo(pageUrl: string, source: VideoSource = {}): Promise<boolean> {
     // The stream that the player of this tab really loads is better than the page: a tool that reads the page
     // finds only the first video in it (often an advertisement or a trailer).
-    const media = pickBestMedia(source.tabId, source.frameId)
+    const media = await pickBestMedia(source.tabId, source.frameId)
     const url = media ? media.url : pageUrl
     const referer = media ? (source.frameUrl || media.documentUrl || pageUrl) : undefined
     // the cookies are only sent to the app on this computer, and only when the user allows it
