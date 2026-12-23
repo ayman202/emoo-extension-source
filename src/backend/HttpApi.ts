@@ -35,7 +35,9 @@ export class HttpApi implements IAppApi {
         timeoutMs: number = 500,
     ) {
         const apiKey = getLatestConfig().apiKey
-        const headers: HeadersInit = {}
+        const headers: HeadersInit = {
+            "Content-Type": "application/json",
+        }
         if (!isNullOrBlank(apiKey)) {
             headers[Constants.authHeaderName] = apiKey
         }
