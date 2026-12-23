@@ -1,10 +1,10 @@
+import type {VideoCookie} from "~/background/VideoCookies";
+import type {VideoRequestExtras} from "~/backend/HttpApi";
 import {IAppApi} from "~/backend/IAppApi";
 import {AddDownloadRequest} from "~/interfaces/AddDownloadRequest";
 import {NativeMessagingTransport} from "./nativemessaging/NativeMessagingTransport";
 
-
 export class NativeMessagingApi implements IAppApi {
-
     constructor(
         private readonly transport: NativeMessagingTransport,
     ) {
@@ -52,6 +52,22 @@ export class NativeMessagingApi implements IAppApi {
         return await this.transport.requestTyped<boolean>(
             "add",
             request,
+        );
+    }
+
+    async addVideo(
+        url: string,
+        cookies: VideoCookie[] = [],
+        extras: VideoRequestExtras = {},
+    ): Promise<boolean> {
+        return await this.transport.requestTyped<boolean>(
+            "addVideo",
+            {
+                url: url,
+                cookies: cookies,
+                referer: extras.referer,
+                userAgent: extras.userAgent,
+            },
         );
     }
 
