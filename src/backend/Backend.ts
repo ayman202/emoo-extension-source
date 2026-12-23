@@ -100,7 +100,7 @@ export async function addDownload(
 }
 
 export async function addVideo(url: string, cookies: VideoCookie[] = [], extras: VideoRequestExtras = {}) {
-    return await getHttpApi().addVideo(url, cookies, extras)
+    return await getApi().addVideo(url, cookies, extras)
 }
 
 export async function isAppReachable() {
